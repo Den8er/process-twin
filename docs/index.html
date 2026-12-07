@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Process Twin / Alarm Investigator · Denis Matskov</title>
+<link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+<header class="shell top">
+  <a href="https://den8er.github.io/Den8er/" class="brand"><span class="brandmark">▦</span> DEN8ER <span class="sep">/</span> INDUSTRIAL AI</a>
+  <nav><a id="portfolio" href="https://den8er.github.io/Den8er/">Portfolio</a><a href="https://github.com/Den8er/process-twin">GitHub ↗</a><div class="switch"><button id="en" aria-pressed="true">EN</button><button id="ru" aria-pressed="false">RU</button></div></nav>
+</header>
+<main class="shell">
+<section class="intro">
+  <div class="eyebrow">SCADA / KИПиА / MACHINE LEARNING</div>
+  <h1>Process <em>Twin</em></h1>
+  <p data-key="intro">Investigate faults in a simulated water station. Follow the instruments and alarms to the model’s diagnosis.</p>
+</section>
+<div class="controls panel">
+  <div class="scenarios" id="scenarios" role="group" aria-label="Scenario"></div>
+  <div class="playback"><button class="primary" id="play">▶ Play</button><button id="reset" data-key="reset">Reset</button><label class="clock" for="scrub" id="clock">00:00</label><input id="scrub" aria-label="Simulation time" type="range" min="0" max="144" value="35"></div>
+</div>
+<p id="load" role="status" data-key="loading">Loading replays…</p>
+<div class="dashboard" hidden id="dashboard">
+  <section class="panel mimic" aria-labelledby="station">
+    <header class="panel-head"><div><div class="eyebrow">STATION / W-01</div><h2 id="station" data-key="station">Water station</h2></div><span id="status" class="status"></span></header>
+    <div class="diagram">
+      <div class="vessel"><div class="code">LT-101</div><div class="tank"><div class="water" id="water-a"></div><b id="level-a">—</b></div><span data-key="tankA">Supply tank</span></div>
+      <div class="transfer"><div class="flow"><span>➜</span></div><div class="pump" aria-hidden="true">↻</div><div class="flow"><span>➜</span></div><div class="transfer-read"><span class="code">P-101 / FT-101</span><b id="pump">—</b></div></div>
+      <div class="vessel"><div class="code">LT-102</div><div class="tank"><div class="water" id="water-b"></div><b id="level-b">—</b></div><span data-key="tankB">Receiving tank</span></div>
+      <div class="return"><span aria-hidden="true">←</span><span class="code">FV-102 / FT-102</span><b id="valve">—</b><span aria-hidden="true">←</span></div>
+    </div>
+    <div class="signals"><div><small data-key="returnFlow">Return flow</small><b id="return-flow"></b></div><div><small data-key="command">Valve command</small><b id="valve-command"></b></div><div><small data-key="makeup">Make-up flow</small><b id="makeup"></b></div></div>
+  </section>
+  <section class="panel diagnosis" aria-labelledby="investigation">
+    <header class="panel-head"><div><div class="eyebrow">RANDOM FOREST / 14 SAMPLES</div><h2 id="investigation" data-key="investigation">Alarm investigation</h2></div><span class="chip" data-key="simulation">Simulated</span></header>
+    <div id="verdict" class="verdict"></div>
+    <div id="scores" class="scores"></div>
+    <div id="evidence" class="evidence"></div>
+  </section>
+  <section class="panel trends">
+    <header class="panel-head"><div><div class="eyebrow">HISTORIAN / LT-101 + LT-102</div><h2 data-key="trend">Level trends</h2></div><div class="legend"><span>● LT-101</span><span>● LT-102</span></div></header>
+    <canvas id="trend" role="img" aria-label="Water tank level trends"></canvas>
+    <p class="note" data-key="trendNote">Dashed marker: known fault injection time in the simulator.</p>
+  </section>
+  <section class="panel events">
+    <header class="panel-head"><div><div class="eyebrow">EVENT LOG / SOE</div><h2 data-key="timeline">Alarm timeline</h2></div><span id="event-count" class="chip"></span></header>
+    <div class="note first" id="first-alarm"></div>
+    <ol id="events"></ol>
+    <p class="note" data-key="eventNote">Select an event to jump to its timestamp.</p>
+  </section>
+</div>
+<details id="evaluation" class="panel evaluation" hidden><summary data-key="evaluation">Model evaluation and limits</summary><div id="eval-data"></div></details>
+<footer><span data-key="footer">Denis Matskov · A Python simulation with no connection to industrial equipment.</span><a href="replays.json" data-key="data">Replay data ↗</a></footer>
+</main>
+</body>
+</html>
